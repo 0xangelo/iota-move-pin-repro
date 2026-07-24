@@ -1,0 +1,21 @@
+[package]
+name = "lazer_pin_repro"
+edition = "2024"
+
+# This dependency is pinned to an EXACT commit (`rev`). That commit lives on a
+# non-default branch of pyth-crosschain (`matej/lazer-iota-testnet-deploy`), so
+# it is NOT reachable from a default `git clone` of the repository.
+#
+# Expected: the toolchain checks out this exact commit (or fails loudly if it
+#           cannot obtain it).
+# Actual:   with a cold cache, the toolchain clones the default branch, never
+#           obtains the pinned commit, and SILENTLY builds against the default
+#           branch's sources instead — resolving a different `Move.toml` and a
+#           different published address for `pyth_lazer`.
+[dependencies.pyth_lazer]
+git    = "https://github.com/pyth-network/pyth-crosschain.git"
+rev    = "7f2225963f18ac52cfd98d2589177317ca911990"
+subdir = "lazer/contracts/iota"
+
+[addresses]
+lazer_pin_repro = "0x0"
